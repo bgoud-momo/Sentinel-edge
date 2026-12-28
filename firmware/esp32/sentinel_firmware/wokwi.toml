@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/sentinel_firmware.bin"
+elf = "build/sentinel_firmware.elf"
