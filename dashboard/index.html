@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+        <title> Sentinel Edge - Supervision</title>
+
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+    </head>
+
+    <body>
+        <header class="dashboard-header">
+
+            <div class="project-title">
+                <h1> SENTINEL EDGE</h1>
+                <P>Système embarqué de diagnostic des équipements</P>
+            </div>
+        <div class="connection-info">
+
+            <p id="connection-status">
+                En attente de connexion
+            </p>
+
+            <p>
+              Dernière actualisation :
+                <span id="last-update">--</span>
+            </p>
+        </div>
+
+        </header>
+        <main class="dashboard-content">
+
+            <!-- Section des mesures des capteurs -->
+            <section class="measurements-section">
+
+                <h2>Mesures des capteurs</h2>
+
+                <div class="measurements-grid">
+
+                    <!-- Carte de température -->
+                    <div class="measurement-card">
+                        <h3>Température</h3>
+
+                        <p class="measurement-value">
+                            <span id="temperature">--</span>
+                            <span class="unit">°C</span>
+                        </p>
+
+                        <p>Température du moteur</p>
+                    </div>
+
+                    <!-- Carte du courant électrique -->
+                    <div class="measurement-card">
+                        <h3>Courant</h3>
+
+                        <p class="measurement-value">
+                            <span id="current">--</span>
+                            <span class="unit">A</span>
+                        </p>
+
+                        <p>Consommation électrique</p>
+                    </div>
+
+                    <!-- Carte des vibrations -->
+                    <div class="measurement-card">
+                        <h3>Vibrations</h3>
+
+                        <p class="measurement-value">
+                            <span id="vibration">--</span>
+                            <span class="unit">m/s²</span>
+                        </p>
+
+                        <p>Accélération RMS</p>
+                    </div>
+                </div>
+
+            </section>
+                <!-- Section du diagnostic du moteur -->
+                <section class="diagnostic-section">
+
+                    <h2>Diagnostic du moteur</h2>
+
+                    <div class="diagnostic-grid">
+
+                        <!-- Carte de l'état du moteur -->
+                        <div class="diagnostic-card">
+
+                            <h3>État du moteur</h3>
+
+                            <p id="motor-status">--</p>
+
+                            <p id="status-description">
+                                En attente du diagnostic
+                            </p>
+
+                        </div>
+
+                        <!-- Carte de l'indice de santé -->
+                        <div class="diagnostic-card">
+
+                            <h3>Indice de santé</h3>
+
+                            <p class="health-value">
+                                <span id="health-score">--</span>
+                                <span class="unit">/100</span>
+                            </p>
+
+                            <progress
+                                id="health-progress"
+                                max="100"
+                                aria-label="Indice de santé du moteur">
+                            </progress>
+
+                            <p>Indice de santé du moteur</p>
+
+                        </div>
+
+                    </div>
+                </section>
+                <!-- Section des alertes et erreurs -->
+                <section class="alerts-section">
+
+                    <h2>Alertes et erreurs</h2>
+
+                    <div class="alerts-grid">
+
+                        <!-- Alertes liées au diagnostic -->
+                        <div class="alert-card">
+
+                            <h3>Alertes de diagnostic</h3>
+
+                            <p id="alert-message">
+                                En attente du diagnostic
+                            </p>
+                        </div>
+
+                        <!-- Erreurs techniques du système -->
+                        <div class="alert-card">
+
+                            <h3>Erreurs techniques</h3>
+
+                            <ul id="error-list">
+                                <li>En attente des données</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+        </main>
+
+    </body>
+</html>

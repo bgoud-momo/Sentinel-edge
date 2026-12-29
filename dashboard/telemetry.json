@@ -1,0 +1,19 @@
+{
+    "timestamp_ms":15000,
+    "measurements":{
+        "temperature_c":35.5,
+        "current_a":0.42,
+        "vibration_rms_ms2":0.85
+    },
+    "diagnostic": {
+        "status": "NORMAL",
+        "health_score": 95,
+        "alert_reason": null
+    },
+    "validity": {
+        "temperature": true,
+        "current": true,
+        "vibration": true
+    },
+    "errors": []
+}
