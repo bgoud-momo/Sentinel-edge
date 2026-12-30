@@ -1,0 +1,275 @@
+/* Configuration des couleurs*/
+:root{
+    --background: #0f172a;
+    --card-background: #1e293b;
+    --primary: #38bdf8;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+
+    --normal: #4ade80;
+    --abnormal: #facc15;
+    --critical: #f87171;
+}
+
+/* Configuration générale */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+.dashboard-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* En-tête du tableau de bord */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: var(--card-background);
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-title h1 {
+    color: var(--primary);
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+.project-title p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.connection-info {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+#connection-status {
+    color: var(--abnormal);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+/* Organisation des cartes des capteurs */
+.measurements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Apparence des cartes des capteurs */
+.measurement-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.measurement-card h3 {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.measurement-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Mise en valeur des mesures numériques */
+.measurement-card .measurement-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.unit {
+    font-size: 16px;
+    font-weight: normal;
+    color: var(--text-secondary);
+}
+
+/* Organisation des cartes de diagnostic et d'alertes */
+.diagnostic-grid,
+.alerts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Apparence des cartes */
+.diagnostic-card,
+.alert-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.diagnostic-card h3,
+.alert-card h3 {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+/* Etat du moteur */
+#motor-status {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+#status-description {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Couleurs des différents états */
+#motor-status.normal {
+    color: var(--normal);
+}
+
+#motor-status.abnormal {
+    color: var(--abnormal);
+}
+
+#motor-status.critical {
+    color: var(--critical);
+}
+
+#motor-status.unknown {
+    color: var(--text-secondary);
+}
+
+/* Indice de santé */
+.health-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+#health-progress {
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    appearance: none;
+    background-color: var(--border-color);
+    margin-bottom: 10px;
+}
+
+/* Fond de la barre : Chrome et Edge */
+#health-progress::-webkit-progress-bar {
+    background-color: var(--border-color);
+    border-radius: 10px;
+}
+
+/* Partie remplie : Chrome et Edge */
+#health-progress::-webkit-progress-value {
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+/* Partie remplie : Firefox */
+#health-progress::-moz-progress-bar {
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+/* Alertes et erreurs */
+#alert-message {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+#error-list {
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+#error-list li {
+    margin-bottom: 5px;
+}
+
+/* Couleurs des messages */
+.message-success {
+    color: var(--normal) !important;
+}
+
+.message-warning {
+    color: var(--abnormal) !important;
+}
+
+.message-error {
+    color: var(--critical) !important;
+}
+
+/* Adaptation aux tablettes */
+@media (max-width: 900px) {
+
+    .measurements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .connection-info {
+        text-align: left;
+    }
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .measurements-grid,
+    .diagnostic-grid,
+    .alerts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-title h1 {
+        font-size: 22px;
+    }
+}
+
